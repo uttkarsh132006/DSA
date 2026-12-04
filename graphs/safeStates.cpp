@@ -61,3 +61,48 @@ public:
         return nodes;
     }
 };
+
+
+//using bfs
+class Solution {
+public:
+    vector<int> eventualSafeNodes(vector<vector<int>>& graph) {
+        int n = graph.size();
+        vector<vector<int>> rev(n);
+        vector<int> outdeg(n, 0);
+
+        for (int u = 0; u < n; u++) {
+            outdeg[u] = graph[u].size();
+            for (int v : graph[u]) {
+                rev[v].push_back(u);
+            }
+        }
+
+        vector<int> safe = bfs(n, rev, outdeg);
+        sort(safe.begin(), safe.end());
+        return safe;
+    }
+
+private:
+    vector<int> bfs(int n, vector<vector<int>>& rev, vector<int>& outdeg) {
+        queue<int> q;
+        vector<int> safe;
+
+        for (int i = 0; i < n; i++) {
+            if (outdeg[i] == 0) q.push(i);
+        }
+
+        while (!q.empty()) {
+            int node = q.front();
+            q.pop();
+            safe.push_back(node);
+
+            for (int prev : rev[node]) {
+                if (--outdeg[prev] == 0) {
+                    q.push(prev);
+                }
+            }
+        }
+        return safe;
+    }
+};
