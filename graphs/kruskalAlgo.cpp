@@ -61,7 +61,7 @@ class MyDSU {
     }   
 };
 
-
+//to check is the mst is possible or not count the number of edges in must v-1 if not no mst is possible
 class Solution {
   public:
     int kruskalsMST(int V, vector<vector<int>> &edges) {
