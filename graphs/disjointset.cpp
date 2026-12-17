@@ -51,7 +51,7 @@ class MyDSU {
     void unionBySize(int u, int v) {
         int ulp_u = find(u) ;
         int ulp_v = find(v);
-        if (ulp_u = ulp_v)
+        if (ulp_u == ulp_v)
             return;
         if (size[ulp_u] < size[ulp_v]) {
             parent [ulp_u] = ulp_v;
